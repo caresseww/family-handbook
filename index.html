@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="全周期诊疗统筹、门诊核实与居家照护手册" />
+<title>诊疗统筹与照护手册（家属版）</title>
+<style>
+  :root {
+    --bg: #F3F5F6;
+    --surface: #FFFFFF;
+    --surface-sub: #F7F9FA;
+    --ink: #13212B;
+    --ink-2: #364854;
+    --muted: #647682;
+    --line: rgba(19, 33, 43, 0.08);
+    --line-strong: rgba(19, 33, 43, 0.14);
+
+    --brand: #163648;
+    --brand-mid: #275973;
+    --brand-soft: #ECF3F7;
+    --sage: #186B5D;
+    --sage-soft: #EAF5F2;
+    --amber: #9E5B12;
+    --amber-soft: #FDF5E8;
+    --red: #B62834;
+    --red-soft: #FDF0F1;
+
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 13px;
+    --shadow-card: 0 10px 30px rgba(19, 33, 43, 0.06), 0 1px 3px rgba(19, 33, 43, 0.04);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 15.2px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  html.has-js:not(.overview-mode) body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  html.no-js .js-only,
+  html.no-js .bottom-nav,
+  html.no-js .stepper,
+  html.no-js .swipe-hint,
+  html.no-js .zoom-tag { display: none !important; }
+  html.has-js .nojs-only { display: none !important; }
+
+  .nw { white-space: nowrap; }
+
+  /* ================= Top Bar ================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(243, 245, 246, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 10px 16px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand-label {
+    font-size: 13.4px;
+    font-weight: 700;
+    color: var(--brand);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .role-chip {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--amber-soft);
+    color: var(--amber);
+    vertical-align: 1px;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .page-counter { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .top-btn {
+    border: 1px solid var(--line-strong);
+    background: #FFFFFF;
+    color: var(--brand);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .top-btn:active { background: var(--brand-soft); }
+
+  .stepper {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0 16px 10px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+  }
+  .step-seg {
+    height: 4px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(22, 54, 72, 0.14);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .step-seg.done { background: rgba(24, 107, 93, 0.55); }
+  .step-seg.active { background: var(--brand); transform: scaleY(1.25); }
+
+  /* ================= Stage & Cards ================= */
+  .stage { max-width: 620px; margin: 0 auto; padding: 16px 16px 10px; }
+
+  .deck-card {
+    display: block;
+    margin-bottom: 16px;
+    scroll-margin-top: 64px;
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: 23px 19px 21px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(19, 33, 43, 0.05);
+  }
+  html.has-js:not(.overview-mode) .deck-card {
+    display: none;
+    margin-bottom: 0;
+  }
+  html.has-js:not(.overview-mode) .deck-card.active {
+    display: block;
+    animation: cardEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html.has-js:not(.overview-mode) .deck-card.active { animation: none; } }
+
+  html.overview-mode .bottom-nav,
+  html.overview-mode .swipe-hint { display: none; }
+
+  /* Cover */
+  .deck-card.cover-card { padding: 0; overflow: hidden; border: none; }
+  .cover-hero {
+    padding: 25px 21px 22px;
+    color: #FFFFFF;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(240, 180, 90, 0.22) 0%, rgba(22, 54, 72, 0) 46%),
+      radial-gradient(circle at 8% 92%, rgba(56, 126, 156, 0.28) 0%, rgba(22, 54, 72, 0) 50%),
+      linear-gradient(155deg, #102431 0%, #173A4E 58%, #1C4F5C 100%);
+  }
+  .cover-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.8px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    color: #FFFFFF;
+  }
+  .hero-pill.warm { background: rgba(244, 185, 92, 0.24); border-color: rgba(249, 206, 134, 0.45); color: #FDE9C4; }
+  .cover-hero h1 { margin: 0 0 9px; font-size: 22.5px; line-height: 1.32; font-weight: 700; letter-spacing: -0.02em; }
+  .cover-hero p { margin: 0 0 17px; font-size: 14.4px; line-height: 1.66; color: rgba(255, 255, 255, 0.87); }
+
+  .cover-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cover-kpi {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 13px;
+    padding: 10px 8px;
+  }
+  .cover-kpi-k { font-size: 11px; color: rgba(255, 255, 255, 0.76); margin-bottom: 2px; }
+  .cover-kpi-v { font-size: 15.2px; font-weight: 700; color: #FFFFFF; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cover-kpi-s { font-size: 10.6px; color: rgba(255, 255, 255, 0.74); margin-top: 2px; line-height: 1.32; }
+  @media (min-width: 460px) {
+    .cover-kpi { padding: 11px 11px; }
+    .cover-kpi-v { font-size: 17px; }
+  }
+
+  .cover-body { padding: 19px 20px 21px; }
+  .callout-top {
+    margin: 0 0 15px;
+    padding: 13px 14px;
+    background: var(--amber-soft);
+    border-left: 3.5px solid var(--amber);
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.68;
+    color: var(--ink);
+  }
+  .toc-label { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 9px; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface-sub);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.2px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .toc-item:hover { border-color: var(--brand-mid); background: var(--brand-soft); }
+  .toc-num {
+    flex-shrink: 0;
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    background: var(--brand);
+    color: #FFFFFF;
+    font-size: 11.2px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Headings & Tags */
+  .card-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-mid);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .kicker-num { background: var(--brand); color: #FFFFFF; padding: 1px 7px; border-radius: 6px; font-size: 11.4px; font-variant-numeric: tabular-nums; }
+  .card-title { margin: 0 0 7px; font-size: 20.5px; line-height: 1.32; font-weight: 700; color: var(--ink); }
+  .card-lead { margin: 0 0 15px; font-size: 14.2px; color: var(--ink-2); line-height: 1.66; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tag.sage { background: var(--sage-soft); color: var(--sage); }
+  .tag.brand { background: var(--brand-soft); color: var(--brand); }
+  .tag.amber { background: var(--amber-soft); color: var(--amber); }
+  .tag.red { background: var(--red-soft); color: var(--red); }
+
+  /* Diagrams */
+  .fig-box {
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 13px 13px 11px;
+    margin-bottom: 13px;
+  }
+  .fig-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+  .fig-title { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .zoom-tag { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .fig-sub { margin: 0 0 9px; font-size: 12.2px; color: var(--muted); line-height: 1.5; }
+  .fig-box svg { width: 100%; height: auto; display: block; }
+  html.has-js .fig-box svg { cursor: zoom-in; }
+  .fig-note { margin: 9px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12.4px; color: var(--muted); line-height: 1.58; }
+
+  /* Blocks & Grids */
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 500px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+  .row-card {
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+  }
+  .row-card.accent-sage { border-left: 3.5px solid var(--sage); }
+  .row-card.accent-brand { border-left: 3.5px solid var(--brand); }
+  .row-card.accent-amber { border-left: 3.5px solid var(--amber); background: var(--amber-soft); border-color: rgba(158, 91, 18, 0.20); }
+  .row-card.accent-red { border-left: 3.5px solid var(--red); background: var(--red-soft); border-color: rgba(182, 40, 52, 0.18); }
+
+  .row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .row-title { font-size: 14.6px; font-weight: 700; color: var(--ink); }
+  .row-desc { font-size: 13.7px; color: var(--ink-2); line-height: 1.65; }
+  .row-desc ul { margin: 5px 0 0; padding-left: 17px; }
+  .row-desc li { margin-bottom: 4px; }
+  .row-desc li:last-child { margin-bottom: 0; }
+
+  /* Compact Table */
+  .tbl-wrap { overflow-x: auto; margin-top: 6px; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 13.2px; line-height: 1.55; }
+  table.tbl th, table.tbl td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+  table.tbl th { font-size: 12px; color: var(--muted); font-weight: 700; background: #FFFFFF; }
+  table.tbl tr:last-child td { border-bottom: none; }
+  table.tbl td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+  /* Checklists */
+  .chk-group { margin-bottom: 12px; }
+  .chk-group:last-of-type { margin-bottom: 0; }
+  .chk-group-title { font-size: 13.6px; font-weight: 700; color: var(--brand); margin: 0 0 7px; display: flex; align-items: center; justify-content: space-between; }
+  .checks { display: flex; flex-direction: column; gap: 7px; }
+  .chk {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 13.7px;
+    color: var(--ink);
+    line-height: 1.58;
+  }
+  .chk input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--sage); flex-shrink: 0; }
+  .chk.done { opacity: 0.52; text-decoration: line-through; }
+
+  /* Takeaway */
+  .takeaway {
+    margin-top: 15px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--brand);
+    color: #FFFFFF;
+    font-size: 13.9px;
+    line-height: 1.66;
+  }
+  .takeaway small { display: block; font-size: 10.8px; font-weight: 700; letter-spacing: 0.08em; color: #9EDAD0; margin-bottom: 2px; }
+
+  /* Details / Accordion */
+  details.refs {
+    margin-top: 13px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--surface-sub);
+  }
+  details.refs summary {
+    list-style: none;
+    padding: 10px 13px;
+    font-size: 13.2px;
+    font-weight: 700;
+    color: var(--brand-mid);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.refs summary::-webkit-details-marker { display: none; }
+  details.refs summary::after { content: "展开 +"; font-size: 11.8px; color: var(--muted); }
+  details.refs[open] summary::after { content: "收起 −"; }
+  .refs-body { padding: 0 13px 12px; font-size: 12.2px; line-height: 1.6; color: var(--muted); }
+  .refs-body p { margin: 0 0 5px; }
+  .refs-body p:last-child { margin-bottom: 0; }
+
+  .swipe-hint { text-align: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav-inner { max-width: 620px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; }
+  .nav-btn {
+    border: 1px solid var(--line-strong);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.2px;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 13px;
+    cursor: pointer;
+  }
+  .nav-btn.primary { background: var(--brand); border-color: var(--brand); color: #FFFFFF; box-shadow: 0 4px 12px rgba(22, 54, 72, 0.20); }
+  .nav-btn:disabled { opacity: 0.36; cursor: default; box-shadow: none; }
+
+  /* SVG Lightbox */
+  .figzoom {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(16, 32, 42, 0.94);
+    display: none;
+    flex-direction: column;
+  }
+  .figzoom.open { display: flex; }
+  .figzoom-bar { display: flex; justify-content: space-between; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; color: #CFE0E8; font-size: 13px; }
+  .figzoom-bar button { border: 1px solid rgba(255, 255, 255, 0.45); background: transparent; color: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 5px 14px; border-radius: 999px; cursor: pointer; }
+  .figzoom-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 14px; }
+  .figzoom-body svg { width: 740px; max-width: none; height: auto; display: block; background: #FFFFFF; border-radius: 16px; padding: 12px; }
+  @media (min-width: 700px) { .figzoom-body svg { width: 980px; margin: 0 auto; } }
+
+  @media print {
+    body { background: #FFFFFF; padding: 0; }
+    .topbar, .bottom-nav, .swipe-hint, .figzoom { display: none !important; }
+    .stage { max-width: none; padding: 0; }
+    .deck-card { display: block !important; box-shadow: none; border: 1px solid #DDE3E6; margin-bottom: 16px; break-inside: avoid; }
+    details.refs .refs-body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= Top Bar ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-label">诊疗统筹与照护手册<span class="role-chip">家属版</span></div>
+      <div class="top-actions">
+        <span class="page-counter nojs-only">共 8 页 · 下滑阅读</span>
+        <span class="page-counter js-only" id="page-counter">1 / 8</span>
+        <button type="button" class="top-btn js-only" id="mode-btn">全览</button>
+      </div>
+    </div>
+    <div class="stepper" id="stepper" aria-label="页面进度">
+      <button type="button" class="step-seg active" data-go="0" aria-label="第1页：统筹总览"></button>
+      <button type="button" class="step-seg" data-go="1" aria-label="第2页：病理与FISH"></button>
+      <button type="button" class="step-seg" data-go="2" aria-label="第3页：时间轴与待确认项"></button>
+      <button type="button" class="step-seg" data-go="3" aria-label="第4页：急诊红线"></button>
+      <button type="button" class="step-seg" data-go="4" aria-label="第5页：居家照护"></button>
+      <button type="button" class="step-seg" data-go="5" aria-label="第6页：长期监控"></button>
+      <button type="button" class="step-seg" data-go="6" aria-label="第7页：分工与物资"></button>
+      <button type="button" class="step-seg" data-go="7" aria-label="第8页：门诊核实清单"></button>
+    </div>
+  </header>
+
+  <!-- ================= Card Deck ================= -->
+  <main class="stage" id="stage">
+
+    <!-- ==================== CARD 1: 家属统筹总览 ==================== -->
+    <article class="deck-card cover-card active" id="card-1" data-index="0">
+      <div class="cover-hero">
+        <div class="cover-pills">
+          <span class="hero-pill warm">家属统筹执行版 · 建议仅供照护团队使用</span>
+          <span class="hero-pill">解放军总医院 2026-12-08 MDT</span>
+        </div>
+        <h1>全周期诊疗统筹<br/>与居家照护手册</h1>
+        <p>
+          与《接下来的诊疗与生活指南》配套使用。本手册专为负责挂号、门诊沟通、风险盯防与居家安排的家属整理，补齐医疗决策细节、急诊分流阈值、远期监测窗口与家庭分工清单。
+        </p>
+        <div class="cover-kpis">
+          <div class="cover-kpi">
+            <div class="cover-kpi-k">分期定位</div>
+            <div class="cover-kpi-v">IIB · 预后IB</div>
+            <div class="cover-kpi-s"><span class="nw">pT2N1M0</span> · 3/34 LN</div>
+          </div>
+          <div class="cover-kpi">
+            <div class="cover-kpi-k">分子分型</div>
+            <div class="cover-kpi-v">Luminal B</div>
+            <div class="cover-kpi-s">ER50% · PR90% · Ki67 40%</div>
+          </div>
+          <div class="cover-kpi">
+            <div class="cover-kpi-k">化疗前先确认</div>
+            <div class="cover-kpi-v">核实 FISH</div>
+            <div class="cover-kpi-s">术后第4周 · 化疗前</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-body">
+        <div class="callout-top">
+          <strong>MDT 五条既定意见：</strong>① 化疗 <span class="nw">AC-T</span>；② 放疗；③ 内分泌强化 <span class="nw">OFS + AI + CDK4/6</span> 抑制剂；④ 术后康复指导；⑤ 定期复查。<br/>
+          <strong>家属三大核心职责：</strong>守住医疗衔接与门诊确认、守住 4 条急诊红线、在后台承接复杂风险信息，不把焦虑转嫁给患者。
+        </div>
+
+        <p class="toc-label js-only">家属版 8 页导航（点击直达或左右滑动）</p>
+        <p class="toc-label nojs-only">家属版共 8 页（向下滑动依次阅读，或点击直达）</p>
+        <div class="toc-grid">
+          <a class="toc-item" href="#card-2" data-go="1"><span class="toc-num">2</span>病理变化与 FISH 确认</a>
+          <a class="toc-item" href="#card-3" data-go="2"><span class="toc-num">3</span>十年时间轴与待确认项</a>
+          <a class="toc-item" href="#card-4" data-go="3"><span class="toc-num">4</span>急诊红线与分流图</a>
+          <a class="toc-item" href="#card-5" data-go="4"><span class="toc-num">5</span>周期节律饮食与右臂</a>
+          <a class="toc-item" href="#card-6" data-go="5"><span class="toc-num">6</span>长期风险与十年监控</a>
+          <a class="toc-item" href="#card-7" data-go="6"><span class="toc-num">7</span>家庭分工与物资清单</a>
+          <a class="toc-item" href="#card-8" data-go="7"><span class="toc-num">8</span>门诊分阶段核实清单</a>
+          <button type="button" class="toc-item js-only" id="toc-overview-btn"><span class="toc-num">全</span>展开全文 / 打印</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== CARD 2: 病理深解与关键开关 ==================== -->
+    <article class="deck-card" id="card-2" data-index="1">
+      <div class="card-kicker"><span class="kicker-num">02 / 08</span> 病理复核</div>
+      <h2 class="card-title">穿刺与术后病理变化及首要确认项</h2>
+      <p class="card-lead">
+        两份免疫组化存在差异属于肿瘤内部异质性与取材范围不同，所有方案制定均以 11-09 术后大标本为准。
+      </p>
+
+      <div class="fig-box">
+        <div class="fig-head">
+          <div class="fig-title">穿刺标本（10-30）与术后大标本（11-09）免疫组化对比</div>
+          <span class="zoom-tag">点击放大</span>
+        </div>
+        <svg viewBox="0 0 360 202" role="img" aria-label="穿刺与术后免疫组化对比图">
+          <rect x="6" y="4" width="10" height="8" rx="2" fill="#9BB0BC"/>
+          <text x="20" y="11" font-size="9" fill="#647682">10-30 穿刺标本</text>
+          <rect x="108" y="4" width="10" height="8" rx="2" fill="#163648"/>
+          <text x="122" y="11" font-size="9" font-weight="700" fill="#13212B">11-09 术后大标本（决策依据）</text>
+
+          <!-- ER -->
+          <text x="6" y="34" font-size="10.2" font-weight="700" fill="#13212B">ER（雌激素受体）</text>
+          <text x="354" y="34" text-anchor="end" font-size="9.5" font-weight="700" fill="#163648">80% → 50%（中强阳）</text>
+          <rect x="6" y="40" width="348" height="20" rx="5" fill="#EFF3F5"/>
+          <rect x="6" y="42" width="278" height="7" rx="3" fill="#275973" fill-opacity="0.35"/>
+          <rect x="6" y="51" width="174" height="7" rx="3" fill="#163648"/>
+
+          <!-- PR -->
+          <text x="6" y="80" font-size="10.2" font-weight="700" fill="#13212B">PR（孕激素受体）</text>
+          <text x="354" y="80" text-anchor="end" font-size="9.5" font-weight="700" fill="#186B5D">80% → 90%（强阳性）</text>
+          <rect x="6" y="86" width="348" height="20" rx="5" fill="#EFF3F5"/>
+          <rect x="6" y="88" width="278" height="7" rx="3" fill="#186B5D" fill-opacity="0.35"/>
+          <rect x="6" y="97" width="313" height="7" rx="3" fill="#186B5D"/>
+
+          <!-- Ki-67 -->
+          <text x="6" y="126" font-size="10.2" font-weight="700" fill="#13212B">Ki-67（增殖指数）</text>
+          <text x="354" y="126" text-anchor="end" font-size="9.5" font-weight="700" fill="#B62834">15% → 40%（跨过 20% 阈值）</text>
+          <rect x="6" y="132" width="348" height="22" rx="5" fill="#EFF3F5"/>
+          <rect x="6" y="134" width="52" height="8" rx="3" fill="#B62834" fill-opacity="0.32"/>
+          <rect x="6" y="144" width="139" height="8" rx="3" fill="#B62834"/>
+          <line x1="76" y1="130" x2="76" y2="158" stroke="#B62834" stroke-width="1.3" stroke-dasharray="2.5,2"/>
+          <text x="81" y="167" font-size="8.8" font-weight="700" fill="#B62834">↑ 20%：monarchE 队列 2（1–3 枚 LN）强化门槛</text>
+
+          <!-- HER-2 -->
+          <rect x="6" y="175" width="348" height="22" rx="5" fill="#FDF5E8" stroke="#9E5B12" stroke-opacity="0.45"/>
+          <text x="180" y="189" text-anchor="middle" font-size="9.2" font-weight="700" fill="#9E5B12">HER-2：1+ → 1+（灶状 2+）· 化疗启动前须确认双探针 FISH 报告</text>
+        </svg>
+      </div>
+
+      <div class="stack">
+        <div class="row-card accent-amber">
+          <div class="row-head">
+            <span class="row-title">化疗前首要确认：HER-2 灶状 2+ 的 FISH 结果</span>
+            <span class="tag amber">跟医生确认</span>
+          </div>
+          <div class="row-desc">
+            <ul>
+              <li><strong>FISH 阴性（大概率）：</strong>确立 HER2 低表达，按现定方案执行；远期也保留新一代靶向药选择空间。</li>
+              <li><strong>FISH 阳性（少数情况）：</strong>化疗同步调整为含双靶的成熟标准方案，靶向续用至 1 年。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row-card">
+          <div class="row-head">
+            <span class="row-title">微乳头状结构与脉管内癌栓怎么看</span>
+            <span class="tag brand">客观定性</span>
+          </div>
+          <div class="row-desc">
+            微乳头状结构容易累及淋巴管，解释了原发灶不大却合并 3 枚淋巴结转移的情况。大样本匹配研究证实：<strong>在分期与受体状态相同时，总体长期生存与常见类型相近，但局部复发倾向略高</strong>。因此按计划做足全身治疗、规范区域放疗并坚持随访即可，不必过度解读术语本身。
+          </div>
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <small>家属动作</small>
+        下次内科就诊第一句先落实：“术后病理 HER-2 灶状 2+ 的区域是否已出 FISH 书面报告？”
+      </div>
+    </article>
+
+    <!-- ==================== CARD 3: 十年时间轴与可跟医生确认的事项 ==================== -->
+    <article class="deck-card" id="card-3" data-index="2">
+      <div class="card-kicker"><span class="kicker-num">03 / 08</span> 治疗时间轴与门诊沟通</div>
+      <h2 class="card-title">十年治疗时间轴与可跟医生确认的四件事</h2>
+      <p class="card-lead">
+        2026-11-09 手术，当前术后第 4 周，正处辅助化疗启动黄金窗口（尽量在术后 4–8 周内启动）。以下事项均由医生结合实际情况定夺，家属只需带去确认。
+      </p>
+
+      <div class="fig-box">
+        <div class="fig-head">
+          <div class="fig-title">十年治疗时间轴（实心=会诊已定 · 虚线=可跟医生确认）</div>
+          <span class="zoom-tag">点击放大</span>
+        </div>
+        <svg viewBox="0 0 360 250" role="img" aria-label="十年治疗时间轴图">
+          <g font-size="8.4" font-weight="700" fill="#647682" text-anchor="middle">
+            <text x="98" y="10">26.11</text><text x="134" y="10">26.12</text><text x="192" y="10">27.04</text>
+            <text x="234" y="10">27.06</text><text x="282" y="10">2029</text><text x="316" y="10">2032</text><text x="348" y="10">2037</text>
+          </g>
+          <g stroke="#DCE4E7" stroke-width="0.7" stroke-dasharray="2.5,2.5">
+            <line x1="98" y1="16" x2="98" y2="244"/><line x1="134" y1="16" x2="134" y2="244"/><line x1="192" y1="16" x2="192" y2="244"/>
+            <line x1="234" y1="16" x2="234" y2="244"/><line x1="282" y1="16" x2="282" y2="244"/><line x1="318" y1="16" x2="318" y2="244"/><line x1="348" y1="16" x2="348" y2="244"/>
+          </g>
+          <line x1="142" y1="16" x2="142" y2="244" stroke="#B62834" stroke-width="1.3"/>
+          <rect x="128" y="18" width="28" height="13" rx="3" fill="#B62834"/>
+          <text x="142" y="27.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#FFFFFF">当前</text>
+
+          <text x="4" y="52" font-size="9" font-weight="700" fill="#13212B">0. 手术与准备</text>
+          <rect x="84" y="39" width="42" height="19" rx="4" fill="#186B5D"/><text x="105" y="52" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">R0 ✓</text>
+          <rect x="130" y="39" width="58" height="19" rx="4" fill="#9E5B12"/><text x="159" y="52" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">核FISH/置管</text>
+
+          <text x="4" y="83" font-size="9" font-weight="700" fill="#13212B">1. 化疗 AC-T</text>
+          <rect x="148" y="70" width="70" height="19" rx="4" fill="#B62834"/><text x="183" y="83" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">4–6 个月</text>
+
+          <text x="4" y="114" font-size="9" font-weight="700" fill="#13212B">2. 精准放疗</text>
+          <rect x="222" y="101" width="44" height="19" rx="4" fill="#275973"/><text x="244" y="114" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">5–6 周</text>
+
+          <text x="4" y="145" font-size="9" font-weight="700" fill="#13212B">3. OFS 抑制针</text>
+          <rect x="222" y="132" width="96" height="19" rx="4" fill="#163648"/><text x="270" y="145" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">每4周1次 × 5年</text>
+
+          <text x="4" y="176" font-size="9" font-weight="700" fill="#13212B">4. AI 口服药</text>
+          <rect x="222" y="163" width="96" height="19" rx="4" fill="#275973"/><text x="270" y="176" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">每日1片 × 5年</text>
+          <rect x="320" y="163" width="36" height="19" rx="4" fill="#ECF3F7" stroke="#163648" stroke-width="0.8" stroke-dasharray="2.5,1.8"/><text x="338" y="176" text-anchor="middle" font-size="7.4" font-weight="700" fill="#163648">延至10年</text>
+
+          <text x="4" y="207" font-size="9" font-weight="700" fill="#13212B">5. CDK4/6i</text>
+          <rect x="270" y="194" width="46" height="19" rx="4" fill="#475569"/><text x="293" y="207" text-anchor="middle" font-size="7.6" font-weight="700" fill="#FFFFFF">2年或3年</text>
+
+          <text x="4" y="238" font-size="9" font-weight="700" fill="#13212B">6. 护骨与随访</text>
+          <rect x="270" y="225" width="46" height="19" rx="4" fill="#FDF5E8" stroke="#9E5B12" stroke-width="0.8" stroke-dasharray="2.5,1.8"/><text x="293" y="238" text-anchor="middle" font-size="7.4" font-weight="700" fill="#9E5B12">护骨针待定</text>
+          <rect x="318" y="225" width="38" height="19" rx="4" fill="#EAF5F2" stroke="#186B5D" stroke-width="0.8"/><text x="337" y="238" text-anchor="middle" font-size="7.4" font-weight="700" fill="#186B5D">长期随访</text>
+        </svg>
+      </div>
+
+      <div class="stack">
+        <div class="row-card">
+          <div class="row-head"><span class="row-title">① 化疗间隔：每 2 周密集还是每 3 周常规</span><span class="tag amber">跟医生确认</span></div>
+          <div class="row-desc">大型研究证实 2 周密集方案（配长效升白针）疗程缩短约 2 个月、获益略增；但常规 3 周方案同样标准，具体由内科医生结合体力和骨髓耐受情况定。</div>
+        </div>
+        <div class="row-card">
+          <div class="row-head"><span class="row-title">② 输液方式：左侧皮下输液港（PORT）</span><span class="tag amber">跟医生确认</span></div>
+          <div class="row-desc">右侧清扫过淋巴结须避免穿刺；左侧皮下输液港比外露置管更方便淋浴、感染与血栓风险更低，间歇期每月维护一次即可。</div>
+        </div>
+        <div class="row-card">
+          <div class="row-head"><span class="row-title">③ 放疗后的 <span class="nw">CDK4/6</span> 抑制剂选型</span><span class="tag brand">跟医生确认 · 二选一</span></div>
+          <div class="row-desc">
+            <ul>
+              <li><strong>阿贝西利（2 年，每日 2 次）：</strong>主要留意前两月腹泻，血象影响较轻，减量不影响疗效。</li>
+              <li><strong>瑞波西利（3 年，服 3 周停 1 周）：</strong>几乎无腹泻，需定期复查血象、肝功与心电图。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row-card">
+          <div class="row-head"><span class="row-title">④ 护骨针（唑来膦酸）与放疗内乳区范围</span><span class="tag amber">跟医生确认</span></div>
+          <div class="row-desc">卵巢抑制（OFS）不可因化疗停经而省略；内分泌启动前可跟医生确认是否加用每 6 个月 1 次的护骨针（护骨且降远期风险，用前先查口腔与骨密度），放疗前确认是否覆盖内乳区。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== CARD 4: 急诊红线与分流图 ==================== -->
+    <article class="deck-card" id="card-4" data-index="3">
+      <div class="card-kicker"><span class="kicker-num">04 / 08</span> 安全底线（务必熟记）</div>
+      <h2 class="card-title">不可居家延误的 4 条急诊红线</h2>
+      <p class="card-lead">
+        治疗期严重风险虽属少数，但一旦触发客观阈值，快速分流能把绝大多数急症拦截在早期。
+      </p>
+
+      <div class="fig-box">
+        <div class="fig-head">
+          <div class="fig-title">居家异常信号快速分流流程图</div>
+          <span class="zoom-tag">点击放大</span>
+        </div>
+        <svg viewBox="0 0 360 212" role="img" aria-label="居家急诊四分支分流流程图">
+          <rect x="4" y="4" width="352" height="24" rx="6" fill="#163648"/>
+          <text x="180" y="19.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#FFFFFF">出现异常信号 → 对照客观阈值，严禁凭经验居家观察</text>
+
+          <!-- 1 -->
+          <rect x="4" y="36" width="84" height="54" rx="7" fill="#FDF0F1" stroke="#B62834"/>
+          <text x="46" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B62834">1. 粒缺发热</text>
+          <text x="46" y="66" text-anchor="middle" font-size="8.8" font-weight="700" fill="#13212B">单次 ≥38.3°C</text>
+          <text x="46" y="79" text-anchor="middle" font-size="8.2" fill="#364854">或≥38.0°C×1h</text>
+          <path d="M 46 90 L 46 105" stroke="#B62834" stroke-width="1.3"/><polygon points="43,103 49,103 46,108" fill="#B62834"/>
+          <rect x="4" y="110" width="84" height="96" rx="7" fill="#FFFFFF" stroke="#DCE4E7"/>
+          <text x="46" y="126" text-anchor="middle" font-size="9" font-weight="700" fill="#B62834">立即赴急诊</text>
+          <text x="46" y="142" text-anchor="middle" font-size="8.2" fill="#364854">禁先吃退热药入睡</text>
+          <text x="46" y="156" text-anchor="middle" font-size="8.2" fill="#364854">声明“正在化疗”</text>
+          <text x="46" y="170" text-anchor="middle" font-size="8.2" fill="#364854">查血常规 / CRP</text>
+          <text x="46" y="184" text-anchor="middle" font-size="8.2" fill="#364854">1小时内静脉启动</text>
+          <text x="46" y="198" text-anchor="middle" font-size="8.2" fill="#364854">广谱抗生素</text>
+
+          <!-- 2 -->
+          <rect x="93" y="36" width="84" height="54" rx="7" fill="#FDF5E8" stroke="#9E5B12"/>
+          <text x="135" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9E5B12">2. 药物腹泻</text>
+          <text x="135" y="66" text-anchor="middle" font-size="8.8" font-weight="700" fill="#13212B">较基线 +≥4次</text>
+          <text x="135" y="79" text-anchor="middle" font-size="8.2" fill="#364854">或明显水样便</text>
+          <path d="M 135 90 L 135 105" stroke="#9E5B12" stroke-width="1.3"/><polygon points="132,103 138,103 135,108" fill="#9E5B12"/>
+          <rect x="93" y="110" width="84" height="96" rx="7" fill="#FFFFFF" stroke="#DCE4E7"/>
+          <text x="135" y="126" text-anchor="middle" font-size="9" font-weight="700" fill="#9E5B12">止泻 + 报医生</text>
+          <text x="135" y="142" text-anchor="middle" font-size="8.2" fill="#364854">首稀便服洛哌丁胺</text>
+          <text x="135" y="156" text-anchor="middle" font-size="8.2" fill="#364854">4mg+口服补液盐</text>
+          <text x="135" y="170" text-anchor="middle" font-size="8.2" fill="#364854">超24h暂停报医生</text>
+          <text x="135" y="184" text-anchor="middle" font-size="8.2" fill="#364854">伴发热/血便/少尿</text>
+          <text x="135" y="198" text-anchor="middle" font-size="8.2" fill="#364854">立即急诊补液</text>
+
+          <!-- 3 -->
+          <rect x="182" y="36" width="84" height="54" rx="7" fill="#ECF3F7" stroke="#275973"/>
+          <text x="224" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="#163648">3. 心肺症状</text>
+          <text x="224" y="66" text-anchor="middle" font-size="8.8" font-weight="700" fill="#13212B">新发干咳气促</text>
+          <text x="224" y="79" text-anchor="middle" font-size="8.2" fill="#364854">胸闷/水肿/心悸</text>
+          <path d="M 224 90 L 224 105" stroke="#275973" stroke-width="1.3"/><polygon points="221,103 227,103 224,108" fill="#275973"/>
+          <rect x="182" y="110" width="84" height="96" rx="7" fill="#FFFFFF" stroke="#DCE4E7"/>
+          <text x="224" y="126" text-anchor="middle" font-size="9" font-weight="700" fill="#163648">排查肺/心反应</text>
+          <text x="224" y="142" text-anchor="middle" font-size="8.2" fill="#364854">测指脉氧 SpO2</text>
+          <text x="224" y="156" text-anchor="middle" font-size="8.2" fill="#364854">胸部 HRCT 排ILD</text>
+          <text x="224" y="170" text-anchor="middle" font-size="8.2" fill="#364854">查心电图 QTc</text>
+          <text x="224" y="184" text-anchor="middle" font-size="8.2" fill="#364854">查 BNP/肌钙蛋白</text>
+          <text x="224" y="198" text-anchor="middle" font-size="8.2" fill="#364854">心超评估 LVEF</text>
+
+          <!-- 4 -->
+          <rect x="271" y="36" width="85" height="54" rx="7" fill="#FDF0F1" stroke="#B62834"/>
+          <text x="313.5" y="51" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B62834">4. 右臂/血栓</text>
+          <text x="313.5" y="66" text-anchor="middle" font-size="8.8" font-weight="700" fill="#13212B">右臂红肿热痛</text>
+          <text x="313.5" y="79" text-anchor="middle" font-size="8.2" fill="#364854">或单侧小腿肿痛</text>
+          <path d="M 313.5 90 L 313.5 105" stroke="#B62834" stroke-width="1.3"/><polygon points="310.5,103 316.5,103 313.5,108" fill="#B62834"/>
+          <rect x="271" y="110" width="85" height="96" rx="7" fill="#FFFFFF" stroke="#DCE4E7"/>
+          <text x="313.5" y="126" text-anchor="middle" font-size="9" font-weight="700" fill="#B62834">抗感染/查血栓</text>
+          <text x="313.5" y="142" text-anchor="middle" font-size="8.2" fill="#364854">严禁热敷或推拿</text>
+          <text x="313.5" y="156" text-anchor="middle" font-size="8.2" fill="#364854">右臂红热当日就医</text>
+          <text x="313.5" y="170" text-anchor="middle" font-size="8.2" fill="#364854">及时抗链球菌感染</text>
+          <text x="313.5" y="184" text-anchor="middle" font-size="8.2" fill="#364854">单腿肿/胸痛急查</text>
+          <text x="313.5" y="198" text-anchor="middle" font-size="8.2" fill="#364854">D-二聚体/超声</text>
+        </svg>
+      </div>
+
+      <div class="row-card accent-red">
+        <div class="row-title">急诊随身必备三件套（提前装入专用文件袋）</div>
+        <div class="row-desc">
+          ① <strong>病历摘要卡</strong>（含手术日期、病理、最近一次化疗药物与日期）；② <strong>最近一次血常规化验单</strong>；③ <strong>正在使用的完整药物清单</strong>（含靶向、升白、降压等）。另：输液港穿刺处红肿渗液、放疗皮肤湿性脱皮渗液亦须当日联系对应科室。
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <small>家属底线</small>
+        化疗期发烧 ≥38.3℃ 是最不可赌的一条红线——不吃退烧药压体温、不拖到第二天门诊，直接走急诊。
+      </div>
+    </article>
+
+    <!-- ==================== CARD 5: 周期节律、饮食换算与右臂监测 ==================== -->
+    <article class="deck-card" id="card-5" data-index="4">
+      <div class="card-kicker"><span class="kicker-num">05 / 08</span> 日常照护实操</div>
+      <h2 class="card-title">周期节奏、蛋白定量配餐与右臂月测</h2>
+      <p class="card-lead">
+        把居家照护落到可量化的习惯：盯住白细胞低谷、吃够每日蛋白、每月量一次双臂周径。
+      </p>
+
+      <div class="fig-box">
+        <div class="fig-head">
+          <div class="fig-title">化疗周期（14 天示意）低谷防守与恢复窗口</div>
+          <span class="zoom-tag">点击放大</span>
+        </div>
+        <div class="fig-sub">若为 21 天方案，低谷与恢复窗口相应后移约 1 周；给药后 48–72 小时如厕加盖冲水两次，日常拥抱共餐无需隔离</div>
+        <svg viewBox="0 0 360 144" role="img" aria-label="化疗周期中性粒细胞曲线图">
+          <rect x="30" y="18" width="82" height="90" fill="#ECF3F7" fill-opacity="0.78"/>
+          <rect x="112" y="18" width="132" height="90" fill="#FDF0F1" fill-opacity="0.80"/>
+          <rect x="244" y="18" width="108" height="90" fill="#EAF5F2" fill-opacity="0.80"/>
+          <text x="71" y="12" text-anchor="middle" font-size="8.6" font-weight="700" fill="#163648">D1–D4 止吐水化</text>
+          <text x="178" y="12" text-anchor="middle" font-size="8.6" font-weight="700" fill="#B62834">D5–D10 粒细胞低谷防守</text>
+          <text x="298" y="12" text-anchor="middle" font-size="8.6" font-weight="700" fill="#186B5D">D11–D14 查血恢复</text>
+
+          <line x1="30" y1="84" x2="352" y2="84" stroke="#B62834" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="350" y="80" text-anchor="end" font-size="7.8" font-weight="700" fill="#B62834">白细胞低谷警戒线</text>
+
+          <path d="M 36 38 C 85 38, 128 100, 180 102 C 232 102, 272 66, 344 44" fill="none" stroke="#9BB0BC" stroke-width="1.5" stroke-dasharray="3.5,2.5"/>
+          <path d="M 36 38 C 66 30, 92 34, 126 56 C 156 74, 182 76, 212 62 C 248 46, 290 38, 344 38" fill="none" stroke="#163648" stroke-width="2.4"/>
+          <text x="295" y="32" text-anchor="middle" font-size="8.2" font-weight="700" fill="#163648">预防升白曲线</text>
+
+          <g font-size="8.6" font-weight="600" fill="#364854" text-anchor="middle">
+            <text x="36" y="124">D1给药</text><text x="112" y="124">D5</text>
+            <text x="178" y="124" fill="#B62834">D7–D9 早晚测温/熟食</text>
+            <text x="298" y="124" fill="#186B5D">D12查血常规</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="row-card accent-sage">
+          <div class="row-head"><span class="row-title">每日蛋白 70–90g 实操换算</span><span class="tag sage">营养参考</span></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <tr><td>鸡蛋 1 个</td><td>约 6–7 g</td></tr>
+              <tr><td>牛奶 250 mL</td><td>约 8 g</td></tr>
+              <tr><td>鱼虾/鸡瘦肉 100g</td><td>约 18–22 g</td></tr>
+              <tr><td>豆腐 100g / 豆浆</td><td>约 7–12 g（安全）</td></tr>
+            </table>
+          </div>
+          <div class="row-desc" style="margin-top:6px;">
+            每周固定晨起空腹称重；非意愿减重 &gt;5% 告知医生。正餐吃不下时用全营养粉/乳清蛋白加餐；<strong>不喝纯白粥硬扛，肉汤须连肉吃</strong>。
+          </div>
+        </div>
+
+        <div class="row-card accent-brand">
+          <div class="row-head"><span class="row-title">右臂 4 点周径月度监测</span><span class="tag brand">早期监测</span></div>
+          <div class="row-desc">
+            每月固定一日软尺对照测量双臂 4 点：<strong>① 腕部尺骨茎突；② 肘横纹下 10 cm；③ 肘横纹上 10 cm；④ 上臂根部</strong>，录入共享表格。<br/>
+            任一点较基线/健侧增粗 <strong>≥2.0 cm</strong> 或持续发沉发紧，及时转诊康复科做专业消肿治疗，越早介入恢复越快。放疗前在化疗期即练好右臂 180° 上举。
+          </div>
+        </div>
+      </div>
+
+      <div class="row-card" style="margin-top: 10px;">
+        <div class="row-head"><span class="row-title">化疗 / 放疗常见症状对策速查</span><span class="tag amber">居家减负</span></div>
+        <div class="row-desc">
+          <strong>恶心：</strong>少量多餐、偏凉干爽（苏打饼干/烤馒头）、止吐药按疗程吃足；<strong>便秘：</strong>晨起温水，2–3 天未排按医嘱用乳果糖；<strong>口腔溃疡：</strong>小苏打水或淡盐水漱口 + 超软牙刷；<strong>放疗护肤：</strong>照前 4 小时干爽不涂药膏，照后薄涂修复剂，不搓洗定位线；<strong>靶向药期间：</strong>禁西柚、苦橙、圣约翰草，任何新药先跟医生确认药物相互作用。
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== CARD 6: 长期风险全局与十年监测时间窗 ==================== -->
+    <article class="deck-card" id="card-6" data-index="5">
+      <div class="card-kicker"><span class="kicker-num">06 / 08</span> 家属后台视野（不直接给患者焦虑）</div>
+      <h2 class="card-title">远期复发规律与十年全系统监测窗口</h2>
+      <p class="card-lead">
+        以下两张图解释了为什么 5 年后不能放松内分泌与随访，以及每个阶段需要重点盯防哪类脏器风险。
+      </p>
+
+      <div class="fig-box">
+        <div class="fig-head">
+          <div class="fig-title">图 A：传统 5 年内分泌停药后，第 5–20 年累计远期复发规律</div>
+          <span class="zoom-tag">点击放大</span>
+        </div>
+        <div class="fig-sub">EBCTCG（NEJM 2017，62,923 例历史队列，当时尚无 CDK4/6i 与 OFS+AI；本例现代强化后实际风险显著低于图中曲线）</div>
+        <svg viewBox="0 0 360 176" role="img" aria-label="第5至20年累计远期复发规律图">
+          <line x1="42" y1="138" x2="312" y2="138" stroke="#9AA7B1" stroke-width="0.9"/>
+          <g stroke="#DCE4E7" stroke-width="0.7">
+            <line x1="42" y1="112" x2="312" y2="112"/><line x1="42" y1="86" x2="312" y2="86"/>
+            <line x1="42" y1="60" x2="312" y2="60"/><line x1="42" y1="34" x2="312" y2="34"/>
+          </g>
+          <g font-size="7.8" fill="#647682" text-anchor="end">
+            <text x="36" y="140.5">0%</text><text x="36" y="114.5">10%</text><text x="36" y="88.5">20%</text><text x="36" y="62.5">30%</text><text x="36" y="36.5">40%</text>
+          </g>
+          <polygon points="42,138 312,70.4 312,138" fill="#163648" fill-opacity="0.07"/>
+          <line x1="42" y1="138" x2="312" y2="31.4" stroke="#9E5B12" stroke-width="1.5"/>
+          <line x1="42" y1="138" x2="312" y2="88.6" stroke="#8A98A3" stroke-width="1.5"/>
+          <line x1="42" y1="138" x2="312" y2="70.4" stroke="#163648" stroke-width="2.8" stroke-linecap="round"/>
+
+          <text x="316" y="34" font-size="8.2" font-weight="700" fill="#9E5B12">41% (N4-9)</text>
+          <rect x="315" y="62.5" width="42" height="15" rx="4" fill="#163648"/>
+          <text x="336" y="73" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFFFFF">26%</text>
+          <text x="316" y="91" font-size="8.2" font-weight="700" fill="#647682">19% (N0)</text>
+
+          <g font-size="8" fill="#647682" text-anchor="middle">
+            <text x="42" y="152">第5年</text><text x="132" y="152">第10年</text><text x="222" y="152">第15年</text><text x="312" y="152">第20年</text>
+          </g>
+          <text x="4" y="168" font-size="7.3" font-weight="700" fill="#163648">深蓝线为历史 T2N1–3 基线 → 这是坚持 7–10 年延长内分泌 + 前置 CDK4/6i + 长期随访的依据</text>
+        </svg>
+      </div>
+
+      <div class="fig-box">
+        <div class="fig-head">
+          <div class="fig-title">图 B：十年全系统监测重点与高发时间窗</div>
+          <span class="zoom-tag">点击放大</span>
+        </div>
+        <svg viewBox="0 0 360 176" role="img" aria-label="十年全系统监测时间窗图">
+          <g font-size="8.8" font-weight="700" fill="#647682" text-anchor="middle">
+            <text x="115" y="12">0–6月 化疗</text><text x="184" y="12">6–18月 放疗/靶向</text>
+            <text x="256" y="12">1–5年 巩固</text><text x="326" y="12">5–20年 远期</text>
+          </g>
+          <g stroke="#DCE4E7" stroke-width="0.7" stroke-dasharray="2.5,2.5">
+            <line x1="80" y1="18" x2="80" y2="168"/><line x1="150" y1="18" x2="150" y2="168"/><line x1="218" y1="18" x2="218" y2="168"/><line x1="294" y1="18" x2="294" y2="168"/>
+          </g>
+          <text x="4" y="36" font-size="9" font-weight="700" fill="#13212B">血象/神经/皮肤</text>
+          <rect x="82" y="24" width="74" height="17" rx="4" fill="#B62834"/><text x="119" y="35.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">发热 · 麻木 · 皮肤</text>
+
+          <text x="4" y="66" font-size="9" font-weight="700" fill="#13212B">肺/腹泻/肝/心电</text>
+          <rect x="148" y="54" width="84" height="17" rx="4" fill="#9E5B12"/><text x="190" y="65.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">肺部 · 腹泻 · 肝功</text>
+
+          <text x="4" y="96" font-size="9" font-weight="700" fill="#13212B">上肢淋巴水肿</text>
+          <rect x="130" y="84" width="164" height="17" rx="4" fill="#275973"/><text x="212" y="95.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">术后 1–3 年高发 · 每月量 4 点周径</text>
+          <rect x="296" y="84" width="60" height="17" rx="4" fill="#ECF3F7" stroke="#275973" stroke-width="0.7"/><text x="326" y="95.5" text-anchor="middle" font-size="7.6" fill="#275973">持续防护</text>
+
+          <text x="4" y="126" font-size="9" font-weight="700" fill="#13212B">骨/口腔/血象</text>
+          <rect x="150" y="114" width="144" height="17" rx="4" fill="#186B5D"/><text x="222" y="125.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">年度骨密度 DXA · 口腔 · 血常规</text>
+          <rect x="296" y="114" width="60" height="17" rx="4" fill="#EAF5F2" stroke="#186B5D" stroke-width="0.7"/><text x="326" y="125.5" text-anchor="middle" font-size="7.6" fill="#186B5D">防骨折</text>
+
+          <text x="4" y="156" font-size="9" font-weight="700" fill="#13212B">心血管与代谢</text>
+          <rect x="82" y="144" width="68" height="17" rx="4" fill="#ECF3F7" stroke="#163648" stroke-width="0.7"/><text x="116" y="155.5" text-anchor="middle" font-size="7.6" fill="#163648">基线心超</text>
+          <rect x="152" y="144" width="204" height="17" rx="4" fill="#163648"/><text x="254" y="155.5" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFFFFF">终身严格管控血压 / LDL-C / 血糖 / 体重</text>
+        </svg>
+        <div class="fig-note">
+          <strong>远期竞争风险提示：</strong>对于 52 岁起病、跨过 10 年生存期的患者，<strong>心血管疾病</strong>会在远期上升为首要非肿瘤健康威胁（SEER 大队列）。虽有右侧护心优势，仍须从现在起按高标准管控血脂、血压、血糖与 BMI。
+        </div>
+      </div>
+
+      <div class="row-card">
+        <div class="row-head"><span class="row-title">随访节奏与避坑原则</span><span class="tag brand">ASCO 指南</span></div>
+        <div class="row-desc">
+          前 3 年每 3–6 月复查、4–5 年每 6–12 月、5 年后每年 1 次；每年双侧钼靶 + 骨密度 + 血脂血糖。<strong>不建议作为常规：</strong>无症状常规 PET-CT、高价无循证的“NK/免疫细胞疗法”、静脉胸腺肽及大剂量抗氧化剂。
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== CARD 7: 家庭分工、沟通边界与物资清单 ==================== -->
+    <article class="deck-card" id="card-7" data-index="6">
+      <div class="card-kicker"><span class="kicker-num">07 / 08</span> 家庭协同与物资筹备</div>
+      <h2 class="card-title">分工、沟通边界与化疗前物资清单</h2>
+      <p class="card-lead">
+        家属最有价值的支持是“有序分担”而不是“全员焦虑”。把外围杂事挡在后台，让患者能专心恢复。
+      </p>
+
+      <div class="grid-2" style="margin-bottom: 11px;">
+        <div class="row-card accent-brand">
+          <div class="row-title" style="margin-bottom:5px;">家庭照护分工</div>
+          <div class="row-desc">
+            <ul>
+              <li><strong>医疗主对接（1人）：</strong>挂号、留存票据医保、按清单提问并录音/记录医嘱。</li>
+              <li><strong>生活与配餐：</strong>少油烟高蛋白备餐、日常家务。</li>
+              <li><strong>数据建档：</strong>体温、体重、4 点臂围、化验单拍照入共享相册。</li>
+              <li><strong>信息防火墙：</strong>统一回应亲友探望、屏蔽偏方与焦虑传言。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row-card accent-sage">
+          <div class="row-title" style="margin-bottom:5px;">沟通边界与照护者自护</div>
+          <div class="row-desc">
+            <ul>
+              <li><strong>避免：</strong>“别想太多”“你要坚强”“试试这个偏方”及在面前反复讨论最坏情况。</li>
+              <li><strong>尊重：</strong>是否见亲友、是否戴假发均由本人决定。</li>
+              <li><strong>心理预警：</strong>若低落失眠持续 &gt;2 周，及时携用药清单就诊心理医学科。</li>
+              <li><strong>轮班休息：</strong>照护者保证睡眠，避免长期耗竭。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="chk-group">
+        <div class="chk-group-title"><span>化疗前备齐物资（勾选自动保存）</span><span class="tag sage">实操清单</span></div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>监测三件套：</strong>电子体温计（放床头）、体重秤、软尺（量双臂周径）。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>防护与衣物：</strong>外科口罩、免洗洗手液；2–3 件宽松纯棉前开扣上衣、无钢圈棉内衣、防滑拖鞋。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>口腔与手部护理：</strong>超软毛牙刷、小苏打、无酒精漱口水、家务长袖手套、碘伏棉签。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>饮食与应急备品：</strong>口服补液盐、苏打饼干、姜茶、少量整蛋白全营养粉/乳清蛋白。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>医嘱备用药与提示卡：</strong>仅备医生开具的止吐/通便/止泻药；制作“右上肢禁穿刺测压”提示卡夹入病历首页。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>头部准备与票据夹：</strong>化疗前可先剪短发并备透气棉帽/假发；专用风琴夹收齐全部发票、诊断证明与病理报告。</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== CARD 8: 门诊分阶段核实清单 ==================== -->
+    <article class="deck-card" id="card-8" data-index="7">
+      <div class="card-kicker"><span class="kicker-num">08 / 08</span> 门诊执行清单</div>
+      <h2 class="card-title">分阶段门诊核实清单（可勾选保存）</h2>
+      <p class="card-lead">
+        每次陪诊只需带对应阶段的一组逐条跟医生确认，勾选进度自动保存在本机浏览器。
+      </p>
+
+      <div class="chk-group">
+        <div class="chk-group-title"><span>A. 化疗启动前（乳腺内科）</span><span class="tag amber">当前阶段</span></div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>HER-2 FISH 书面结果：</strong>确认灶状 2+ 区域原位杂交最终结论。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>化疗细节：</strong>常规 3 周或 2 周密集 ddAC-T；紫杉类剂型与周期；长效升白针安排。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>基线安全检查：</strong>心超 LVEF、心电图、血常规/肝肾功、<strong>乙肝/丙肝标志物</strong>（防病毒再激活）、口腔科前置处理。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>左侧输液港（PORT）：</strong>明确置管时间与预约科室。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>四联止吐与冰敷：</strong>确认 AC 阶段采用 NK1 + 5-HT3 + 地塞米松 + 奥氮平四联；紫杉阶段询问手足冰敷手套安排。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>应急与血检日历：</strong>明确每次化疗后第几天查血常规，及夜间发热急诊路径。</span></label>
+        </div>
+      </div>
+
+      <div class="chk-group">
+        <div class="chk-group-title"><span>B. 放疗定位前（放疗科）</span><span class="tag brand">化疗后衔接</span></div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>照射范围：</strong>全乳 + 瘤床 + 锁骨上区之外，确认内上象限是否纳入<strong>内乳区</strong>。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>分割次数与心脏剂量：</strong>常规或大分割总次数，确认计划心脏平均受照剂量。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>同步用药界限：</strong>明确放疗期是否先用 OFS+AI，并确认<strong>放疗结束后再加 CDK4/6 抑制剂</strong>。</span></label>
+        </div>
+      </div>
+
+      <div class="chk-group">
+        <div class="chk-group-title"><span>C. 放疗结束后（强化内分泌启动）</span><span class="tag sage">长期巩固</span></div>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>OFS + AI 与 CDK4/6 抑制剂落定：</strong>明确阿贝西利（2年）或瑞波西利（3年）医保报销与取药路径。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>护骨方案：</strong>查基线骨密度、血钙肌酐、口腔检查，确认是否加用唑来膦酸（每 6 个月 × 3年）。</span></label>
+          <label class="chk"><input type="checkbox" onchange="markDone(this)"/><span><strong>用药期监测表：</strong>明确前 2 周期每 2 周血常规/肝功（瑞波西利加查心电图）及后续复查节奏。</span></label>
+        </div>
+      </div>
+
+      <details class="refs">
+        <summary>核心循证文献索引（供与医生专业沟通核对）</summary>
+        <div class="refs-body">
+          <p><strong>1.</strong> AJCC 8th ed. 病理预后分期；SEER 21 (2016–2022) 区域期 HR+/HER2- 5年相对生存 91.1%。</p>
+          <p><strong>2.</strong> monarchE 7年更新（<em>Ann Oncol</em> 2026; PMID 41110697）&amp; 减量疗效分析（<em>NPJ Breast</em> 2024; PMID 38671001）。</p>
+          <p><strong>3.</strong> NATALEE 6年更新（<em>Ann Oncol</em> 2026; PMID 42918423）；SOFT/TEXT 13年随访（<em>JCO</em> 2023; PMID 36521078）。</p>
+          <p><strong>4.</strong> EBCTCG 20年远期复发（<em>NEJM</em> 2017; PMID 29117498）；剂量密集化疗（<em>Lancet</em> 2019; PMID 30739743）；辅助双膦酸盐（<em>Lancet</em> 2015; PMID 26211824）。</p>
+          <p><strong>5.</strong> DESTINY-Breast04 HER2-low（<em>NEJM</em> 2022）；ASCO/CAP HER2 指南（<em>JCO</em> 2023）；IMPC PSM 荟萃（<em>Breast</em> 2020; PMID 32172190）。</p>
+          <p><strong>6.</strong> ASCO/IDSA 粒缺发热指南（<em>JCO</em> 2018）；奥氮平四联止吐（<em>NEJM</em> 2016）；POLAR 冰敷试验（<em>JAMA Oncol</em> 2025）；ESC 心脏肿瘤学指南（<em>Eur Heart J</em> 2022）；ISL 2020 淋巴水肿共识。</p>
+        </div>
+      </details>
+    </article>
+
+    <div class="swipe-hint" id="swipe-hint">左右滑动卡片或点击下方按钮翻页 · 图表可点击放大</div>
+  </main>
+
+  <!-- ================= Fixed Bottom Navigation ================= -->
+  <nav class="bottom-nav" aria-label="翻页控制">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn" id="prev-btn">← 上一页</button>
+      <button type="button" class="nav-btn primary" id="next-btn">开始查看 →</button>
+    </div>
+  </nav>
+
+  <!-- ================= SVG Lightbox ================= -->
+  <div class="figzoom" id="figzoom">
+    <div class="figzoom-bar">
+      <span>左右滑动查看清晰全图</span>
+      <button type="button" id="close-zoom-btn">关闭 ×</button>
+    </div>
+    <div class="figzoom-body" id="figzoom-body"></div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('has-js');
+
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.deck-card'));
+      var segs = Array.prototype.slice.call(document.querySelectorAll('.step-seg'));
+      var counter = document.getElementById('page-counter');
+      var prevBtn = document.getElementById('prev-btn');
+      var nextBtn = document.getElementById('next-btn');
+      var modeBtn = document.getElementById('mode-btn');
+      var tocOverviewBtn = document.getElementById('toc-overview-btn');
+      var stage = document.getElementById('stage');
+      var zoom = document.getElementById('figzoom');
+      var zoomBody = document.getElementById('figzoom-body');
+      var closeZoomBtn = document.getElementById('close-zoom-btn');
+
+      var total = cards.length;
+      var current = 0;
+      var overview = false;
+
+      var nextLabels = [
+        '开始查看 →',
+        '下一页：时间轴与待确认项 →',
+        '下一页：急诊红线 →',
+        '下一页：居家照护 →',
+        '下一页：长期监控 →',
+        '下一页：分工与物资 →',
+        '下一页：门诊核实清单 →',
+        '回到首页 ↺'
+      ];
+
+      function scrollTopSafe() {
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        catch (e) { window.scrollTo(0, 0); }
+      }
+
+      function render() {
+        cards.forEach(function (c, i) { c.classList.toggle('active', i === current); });
+        segs.forEach(function (s, i) {
+          s.classList.toggle('active', i === current);
+          s.classList.toggle('done', i < current);
+        });
+        counter.textContent = (current + 1) + ' / ' + total;
+        prevBtn.disabled = current === 0;
+        nextBtn.textContent = nextLabels[current];
+        scrollTopSafe();
+      }
+
+      function goTo(index) {
+        if (overview) {
+          overview = false;
+          root.classList.remove('overview-mode');
+          modeBtn.textContent = '全览';
+        }
+        current = Math.max(0, Math.min(total - 1, index));
+        render();
+      }
+
+      function step(delta) {
+        if (current === total - 1 && delta > 0) { goTo(0); return; }
+        goTo(current + delta);
+      }
+
+      function toggleOverview() {
+        overview = !overview;
+        root.classList.toggle('overview-mode', overview);
+        modeBtn.textContent = overview ? '卡片' : '全览';
+        if (!overview) render();
+        else scrollTopSafe();
+      }
+
+      prevBtn.addEventListener('click', function () { step(-1); });
+      nextBtn.addEventListener('click', function () { step(1); });
+      modeBtn.addEventListener('click', toggleOverview);
+      if (tocOverviewBtn) tocOverviewBtn.addEventListener('click', toggleOverview);
+
+      document.querySelectorAll('[data-go]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          var idx = parseInt(el.getAttribute('data-go'), 10);
+          if (!isNaN(idx)) {
+            if (!overview) e.preventDefault();
+            goTo(idx);
+          }
+        });
+      });
+
+      /* Persistent checklists */
+      function chkKey(cb) {
+        var t = (cb.parentElement.textContent || '').replace(/\s+/g, '').trim();
+        var h = 0;
+        for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0;
+        return 'tm-family-chk-' + h.toString(36);
+      }
+      window.markDone = function (cb) {
+        cb.closest('.chk').classList.toggle('done', cb.checked);
+        try { localStorage.setItem(chkKey(cb), cb.checked ? '1' : '0'); } catch (e) {}
+      };
+      document.querySelectorAll('.chk input[type="checkbox"]').forEach(function (cb) {
+        var v = null;
+        try { v = localStorage.getItem(chkKey(cb)); } catch (e) {}
+        if (v === '1') { cb.checked = true; cb.closest('.chk').classList.add('done'); }
+      });
+
+      /* Tap-to-zoom */
+      function closeZoom() { zoom.classList.remove('open'); document.body.style.overflow = ''; }
+      closeZoomBtn.addEventListener('click', closeZoom);
+      zoom.addEventListener('click', function (e) { if (e.target === zoom || e.target === zoomBody) closeZoom(); });
+      document.querySelectorAll('.fig-box svg').forEach(function (svg) {
+        svg.addEventListener('click', function () {
+          zoomBody.innerHTML = '';
+          zoomBody.appendChild(svg.cloneNode(true));
+          zoomBody.scrollLeft = 0;
+          zoomBody.scrollTop = 0;
+          zoom.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      /* Mobile swipe */
+      var startX = 0, startY = 0, tracking = false;
+      stage.addEventListener('touchstart', function (e) {
+        if (overview || zoom.classList.contains('open') || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      stage.addEventListener('touchend', function (e) {
+        if (!tracking || overview) return;
+        tracking = false;
+        var dx = e.changedTouches[0].clientX - startX;
+        var dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          if (dx < 0 && current < total - 1) step(1);
+          else if (dx > 0 && current > 0) step(-1);
+        }
+      }, { passive: true });
+
+      /* Keyboard */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && zoom.classList.contains('open')) { closeZoom(); return; }
+        if (overview || zoom.classList.contains('open')) return;
+        if (e.key === 'ArrowRight' && current < total - 1) step(1);
+        else if (e.key === 'ArrowLeft' && current > 0) step(-1);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
